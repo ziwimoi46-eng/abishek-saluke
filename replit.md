@@ -1,45 +1,63 @@
-# [Project name]
+# Abhishek Salunke Architects & Designers
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+Ultra-premium cinematic architecture & interior design website for ASA — a luxury studio based in Aurangabad, Maharashtra.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
+- `pnpm --filter @workspace/asa-architects run dev` — run the web app (port 23346)
+- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000, if needed)
 - `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
 
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- Framework: React 19 + Vite + Tailwind CSS v4
+- Animation: Framer Motion, GSAP, Lenis (smooth scroll)
+- 3D: Three.js via @react-three/fiber + @react-three/drei (with CSS fallback for no-WebGL environments)
+- Routing: Wouter
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/asa-architects/` — main website artifact
+- `artifacts/asa-architects/src/components/` — all section components
+- `artifacts/asa-architects/src/components/three/` — Three.js 3D scene (ArchScene + ThreeScene)
+- `artifacts/asa-architects/src/pages/Home.tsx` — page composition
+- `artifacts/asa-architects/src/index.css` — full dark luxury theme (gold #c8a96e, near-black bg)
+- `attached_assets/` — client project photos (all 15 screenshots used)
+- `@assets` alias → resolves to `../../attached_assets` in vite.config.ts
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- Three.js canvas is lazy-loaded with WebGL detection; CSS animated fallback used when WebGL unavailable (e.g. Replit preview)
+- All images imported via `@assets/` alias with `fs.strict: false` to allow cross-directory serving
+- Lenis smooth scroll initialized in App.tsx with RAF loop
+- LoadingScreen gates the main content for 2.5s cinematic intro
+- Pure frontend — no backend needed for this presentation site
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+A cinematic one-page website featuring:
+- **Loading screen** — animated gold ASA monogram with architectural line SVG
+- **Hero** — fullscreen 3D particle + wireframe scene with parallax cursor tracking
+- **About** — animated stat counters (100+ projects, 98+ clients, 4.8★, 15+ years)
+- **Projects** — filterable masonry grid with 3D tilt hover effect, using real client photos
+- **Interiors** — infinite marquee scroll strip of interior design photos
+- **Services** — 7 service cards with SVG icons and 3D tilt hover
+- **Why Us** — feature list with accordion-style reveal
+- **Testimonials** — quote carousel with dot navigation
+- **Contact** — dual-column form + map + WhatsApp link
+- **WhatsApp FAB** — floating action button (+91 95115 54444)
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- Dark luxury aesthetic: background `220 10% 6%`, gold primary `40 60% 55%` (#c8a96e)
+- Fonts: Cormorant Garamond (serif headings) + Jost (sans body)
+- WhatsApp: +91 95115 54444
+- Studio location: Aurangabad, Maharashtra, India
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
-
-## Pointers
-
-- See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
+- Always run `restart_workflow "artifacts/asa-architects: web"` after code changes
+- Loading screen is 2.5s — screenshots during that window only show the loader
+- WebGL is unavailable in Replit preview iframe; the CSS fallback renders instead
+- `fs.strict: false` is intentional to allow @assets alias to reach attached_assets/
